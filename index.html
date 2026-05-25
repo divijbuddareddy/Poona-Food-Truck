@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>POONA FOOD TRUCK</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:#080808;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:800px;
+height:800px;
+background:#ff4d00;
+filter:blur(250px);
+top:-300px;
+right:-250px;
+opacity:0.18;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:#ff0055;
+filter:blur(250px);
+bottom:-250px;
+left:-250px;
+opacity:0.14;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+
+width:92%;
+
+padding:18px 45px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+z-index:1000;
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(18px);
+
+border-radius:80px;
+
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.logo{
+font-size:2.8rem;
+font-weight:800;
+letter-spacing:2px;
+
+background:linear-gradient(
+90deg,
+#ff8800,
+#ff0055,
+#ffd000
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.4s;
+}
+
+nav ul li a:hover{
+color:#ff8800;
+}
+
+/* HERO */
+
+.hero{
+padding:180px 7% 120px;
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+}
+
+/* HERO TEXT */
+
+.hero h5{
+font-size:1rem;
+letter-spacing:5px;
+margin-bottom:25px;
+color:#ff8800;
+}
+
+.hero h1{
+font-size:7rem;
+font-weight:800;
+line-height:1;
+
+max-width:900px;
+
+margin-bottom:30px;
+
+background:linear-gradient(
+90deg,
+#ffffff,
+#ff8800,
+#ff0055
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:850px;
+
+font-size:1.1rem;
+
+line-height:2.1;
+
+color:#d6d6d6;
+
+margin-bottom:45px;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero-btn{
+padding:18px 42px;
+border-radius:60px;
+text-decoration:none;
+font-weight:700;
+transition:0.4s;
+}
+
+.primary-btn{
+background:linear-gradient(
+90deg,
+#ff8800,
+#ff0055
+);
+
+color:white;
+}
+
+.secondary-btn{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+color:white;
+}
+
+.hero-btn:hover{
+transform:translateY(-8px);
+}
+
+/* HERO IMAGE LAYOUT */
+
+.hero-gallery{
+margin-top:80px;
+
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+grid-template-rows:280px 280px;
+
+gap:22px;
+
+width:100%;
+}
+
+.gallery-card{
+position:relative;
+overflow:hidden;
+border-radius:35px;
+
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.gallery-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.8s;
+}
+
+.gallery-card:hover img{
+transform:scale(1.08);
+}
+
+.gallery-card::after{
+content:'';
+position:absolute;
+inset:0;
+
+background:linear-gradient(
+to top,
+rgba(0,0,0,0.92),
+transparent
+);
+}
+
+.gallery-title{
+position:absolute;
+bottom:22px;
+left:22px;
+
+font-size:1.5rem;
+font-weight:700;
+
+z-index:5;
+}
+
+.big{
+grid-row:span 2;
+}
+
+/* SECTIONS */
+
+section{
+padding:120px 7%;
+}
+
+/* TITLES */
+
+.section-title{
+text-align:center;
+margin-bottom:80px;
+}
+
+.section-title h2{
+font-size:4.5rem;
+font-weight:800;
+margin-bottom:20px;
+
+background:linear-gradient(
+90deg,
+#ff8800,
+#ff0055,
+#ffd000
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.section-title p{
+max-width:760px;
+margin:auto;
+line-height:2;
+color:#d2d2d2;
+}
+
+/* MENU GRID */
+
+.menu-layout{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+gap:40px;
+}
+
+/* MENU CARD */
+
+.menu-box{
+background:rgba(255,255,255,0.04);
+
+border-radius:35px;
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,0.05);
+
+transition:0.5s;
+}
+
+.menu-box:hover{
+transform:translateY(-12px);
+
+box-shadow:
+0 25px 60px rgba(255,80,0,0.15);
+}
+
+.menu-box img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+/* MENU CONTENT */
+
+.menu-content{
+padding:38px;
+}
+
+.menu-content h3{
+font-size:2rem;
+margin-bottom:30px;
+color:#ff8800;
+}
+
+/* MENU ITEMS */
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:16px 0;
+
+border-bottom:1px dashed rgba(255,255,255,0.08);
+
+gap:20px;
+}
+
+.menu-item span{
+font-size:1rem;
+line-height:1.7;
+}
+
+.price{
+font-weight:700;
+color:#ffd000;
+}
+
+/* CONTACT */
+
+.contact-layout{
+display:grid;
+grid-template-columns:1fr 1.1fr;
+gap:40px;
+align-items:center;
+}
+
+.contact-box{
+padding:60px;
+
+border-radius:35px;
+
+background:rgba(255,255,255,0.04);
+
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.contact-box h2{
+font-size:4rem;
+margin-bottom:30px;
+
+background:linear-gradient(
+90deg,
+#ff8800,
+#ff0055
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.contact-box h3{
+margin-bottom:12px;
+color:#ff8800;
+}
+
+.contact-box p{
+line-height:2;
+margin-bottom:28px;
+color:#d5d5d5;
+}
+
+.call-btn{
+display:inline-block;
+
+padding:18px 42px;
+
+border-radius:60px;
+
+background:linear-gradient(
+90deg,
+#ff8800,
+#ff0055
+);
+
+color:white;
+
+text-decoration:none;
+
+font-weight:700;
+}
+
+iframe{
+width:100%;
+height:550px;
+border:none;
+border-radius:35px;
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+color:#999;
+font-size:0.95rem;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.hero h1{
+font-size:4.5rem;
+}
+
+.hero-gallery{
+grid-template-columns:1fr;
+grid-template-rows:auto;
+}
+
+.big{
+grid-row:auto;
+}
+
+.menu-layout{
+grid-template-columns:1fr;
+}
+
+.contact-layout{
+grid-template-columns:1fr;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.section-title h2,
+.contact-box h2{
+font-size:3rem;
+}
+
+.contact-box{
+text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+POONA FOOD TRUCK
+</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+<h5>PREMIUM STREET FOOD EXPERIENCE</h5>
+
+<h1>
+POONA FOOD TRUCK
+</h1>
+
+<p>
+Experience gourmet burgers, handcrafted sandwiches,
+signature coffee, loaded pizzas, premium shakes and
+exclusive café specials inside Pune’s iconic food truck destination.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="hero-btn primary-btn">
+Explore Menu
+</a>
+
+<a href="#contact" class="hero-btn secondary-btn">
+Visit Now
+</a>
+
+</div>
+
+<!-- HERO GALLERY -->
+
+<div class="hero-gallery">
+
+<div class="gallery-card big">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=4000&auto=format&fit=crop">
+
+<div class="gallery-title">
+Signature Burgers
+</div>
+
+</div>
+
+<div class="gallery-card">
+
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=4000&auto=format&fit=crop">
+
+<div class="gallery-title">
+Woodfire Pizza
+</div>
+
+</div>
+
+<div class="gallery-card">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=4000&auto=format&fit=crop">
+
+<div class="gallery-title">
+Coffee Specials
+</div>
+
+</div>
+
+<div class="gallery-card">
+
+<img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=4000&auto=format&fit=crop">
+
+<div class="gallery-title">
+Premium Shakes
+</div>
+
+</div>
+
+<div class="gallery-card">
+
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=4000&auto=format&fit=crop">
+
+<div class="gallery-title">
+Loaded Sandwiches
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- MENU -->
+
+<section id="menu">
+
+<div class="section-title">
+
+<h2>OUR MENU</h2>
+
+<p>
+Handcrafted café dishes made with premium ingredients and gourmet flavors.
+</p>
+
+</div>
+
+<div class="menu-layout">
+
+<!-- SANDWICH -->
+
+<div class="menu-box">
+
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=4000&auto=format&fit=crop">
+
+<div class="menu-content">
+
+<h3>🥪 Sandwiches</h3>
+
+<div class="menu-item"><span>Chocolate Sandwich</span><span class="price">₹170</span></div>
+<div class="menu-item"><span>Jalapeno Sandwich</span><span class="price">₹190</span></div>
+<div class="menu-item"><span>Indian Masala Sandwich</span><span class="price">₹200</span></div>
+<div class="menu-item"><span>Vegetable Grill Sandwich</span><span class="price">₹210</span></div>
+<div class="menu-item"><span>Lasooni Paneer Sandwich</span><span class="price">₹230</span></div>
+
+</div>
+
+</div>
+
+<!-- COFFEE -->
+
+<div class="menu-box">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=4000&auto=format&fit=crop">
+
+<div class="menu-content">
+
+<h3>☕ Coffee</h3>
+
+<div class="menu-item"><span>Hot Espresso</span><span class="price">₹140</span></div>
+<div class="menu-item"><span>Iced Americano</span><span class="price">₹170</span></div>
+<div class="menu-item"><span>Orange Espresso</span><span class="price">₹240</span></div>
+<div class="menu-item"><span>Espresso Tonic</span><span class="price">₹290</span></div>
+<div class="menu-item"><span>Espresso Ginger Ale</span><span class="price">₹320</span></div>
+
+</div>
+
+</div>
+
+<!-- PIZZA -->
+
+<div class="menu-box">
+
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=4000&auto=format&fit=crop">
+
+<div class="menu-content">
+
+<h3>🍕 Pizza</h3>
+
+<div class="menu-item"><span>Farm Fresh Pizza</span><span class="price">₹440</span></div>
+<div class="menu-item"><span>Pesto Parmesan Pizza</span><span class="price">₹450</span></div>
+<div class="menu-item"><span>Pasta Pizza</span><span class="price">₹470</span></div>
+<div class="menu-item"><span>Tandoori Paneer Pizza</span><span class="price">₹480</span></div>
+
+</div>
+
+</div>
+
+<!-- BURGERS -->
+
+<div class="menu-box">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=4000&auto=format&fit=crop">
+
+<div class="menu-content">
+
+<h3>🍔 Burgers</h3>
+
+<div class="menu-item"><span>Korean Bun</span><span class="price">₹240</span></div>
+<div class="menu-item"><span>Veg Delight</span><span class="price">₹260</span></div>
+<div class="menu-item"><span>Mighty Mushroom Burger</span><span class="price">₹290</span></div>
+<div class="menu-item"><span>BBQ Mushroom Burger</span><span class="price">₹330</span></div>
+<div class="menu-item"><span>Indie Paneer Burger</span><span class="price">₹370</span></div>
+
+</div>
+
+</div>
+
+<!-- SHAKES -->
+
+<div class="menu-box">
+
+<img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=4000&auto=format&fit=crop">
+
+<div class="menu-content">
+
+<h3>🥤 Shakes</h3>
+
+<div class="menu-item"><span>Vanilla Shake</span><span class="price">₹180</span></div>
+<div class="menu-item"><span>Brownie Shake</span><span class="price">₹250</span></div>
+<div class="menu-item"><span>Chocolate Shake</span><span class="price">₹290</span></div>
+<div class="menu-item"><span>Tiramisu Shake</span><span class="price">₹320</span></div>
+
+</div>
+
+</div>
+
+<!-- APPETIZERS -->
+
+<div class="menu-box">
+
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=4000&auto=format&fit=crop">
+
+<div class="menu-content">
+
+<h3>🍟 Appetizers</h3>
+
+<div class="menu-item"><span>Sweet Potato Chips</span><span class="price">₹210</span></div>
+<div class="menu-item"><span>Potato Cheese Shots</span><span class="price">₹220</span></div>
+<div class="menu-item"><span>Jalapeno Poppers</span><span class="price">₹230</span></div>
+<div class="menu-item"><span>Cheese Fingers</span><span class="price">₹250</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="section-title">
+
+<h2>VISIT US</h2>
+
+</div>
+
+<div class="contact-layout">
+
+<div class="contact-box">
+
+<h2>POONA FOOD TRUCK</h2>
+
+<h3>📍 ADDRESS</h3>
+
+<p>
+Food Truck, Matoshri,<br>
+beside Hotel Management College,<br>
+Laxmi Society, Model Colony,<br>
+Shivajinagar,<br>
+Pune, Maharashtra 411016
+</p>
+
+<h3>📞 PHONE</h3>
+
+<p>
+09960140878
+</p>
+
+<a href="tel:09960140878" class="call-btn">
+📞 CALL NOW
+</a>
+
+</div>
+
+<iframe
+src="https://www.google.com/maps?q=Food+Truck+Matoshri+beside+Hotel+Management+College+Laxmi+Society+Model+Colony+Shivajinagar+Pune+411016&output=embed">
+</iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 POONA FOOD TRUCK • Premium Café & Food Experience
+
+</footer>
+
+</body>
+</html>
